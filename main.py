@@ -2,6 +2,7 @@
 import os
 import traceback
 from typing import Literal
+from fastapi.responses import FileResponse
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
@@ -44,12 +45,15 @@ class ChatRequest(BaseModel):
     history: list[ChatMessage] = Field(default_factory=list)
 
 
+# @app.get("/")
+# def home():
+#     return {
+#         "message": "GenAI Chatbot Backend is running",
+#         "model": GROQ_MODEL
+#     }
 @app.get("/")
 def home():
-    return {
-        "message": "GenAI Chatbot Backend is running",
-        "model": GROQ_MODEL
-    }
+    return FileResponse("index.html")
 
 
 @app.post("/chat")
